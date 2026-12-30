@@ -9,7 +9,7 @@ The companies, people, goods and prices are invented. Nobody ordered these sites
 | **Stilnytsia**, kitchen workshop (UK / EN) | [Open](https://t1no-vrr.github.io/wordpress-demos/kitchen/) | [Run](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/t1no-vrr/wordpress-demos/main/demo/kitchen/blueprint.json) |
 | **Calloway Duarte**, law office (EN / ES) | [Open](https://t1no-vrr.github.io/wordpress-demos/law/) | [Run](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/t1no-vrr/wordpress-demos/main/demo/law/blueprint.json) |
 
-The real WordPress starts in your own browser in about half a minute and is erased when you close the tab, so try anything: send a form, open **/wp-admin/**, change prices. It cannot send email, so requests there are marked “email not sent”.
+The real WordPress starts inside your own browser in about half a minute, and nobody else sees your changes, so try anything: send a form, open **/wp-admin/**, change prices. It cannot send email, so requests there are marked “email not sent”.
 
 ![Catalogue](docs/img/catalog.webp)
 ![Kitchens](docs/img/kitchen.webp)

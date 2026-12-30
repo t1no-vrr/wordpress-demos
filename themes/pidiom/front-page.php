@@ -9,7 +9,7 @@ $y = function ( $mm ) use ( $max_h ) { return 520 - $mm / $max_h * 480; };
 ?>
 <section class="pick wrap" data-count="<?php echo esc_attr( tl_t( 'Підходить моделей: %d', 'Models that fit: %d' ) ); ?>" data-none="<?php echo esc_attr( tl_t( 'Такої техніки в каталозі немає. Зателефонуйте, підберемо.', 'There is no such machine in the catalogue. Call us and we will find one.' ) ); ?>">
 	<div class="pick-text">
-		<h1><?php echo esc_html( tl_t( 'Скільки піднімаєте і як високо?', 'How much do you lift, and how high?' ) ); ?></h1>
+		<h1><?php echo esc_html( tl_t( 'Скільки піднімаєте і як високо?', 'How much do you lift, and how high?' ) ); ?></h1>
 		<p><?php echo esc_html( tl_t( 'Пересуньте палету на стелажі. Нижче залишиться техніка, яка підніме її туди.', 'Move the pallet on the rack. The list below keeps the machines that can put it there.' ) ); ?></p>
 		<p class="pick-range"><label for="pick-w"><?php echo esc_html( tl_t( 'Вага', 'Weight' ) ); ?></label><output for="pick-w"></output><input type="range" id="pick-w" min="100" max="3500" step="50" value="1000" data-unit="<?php echo esc_attr( tl_t( 'кг', 'kg' ) ); ?>"></p>
 		<p class="pick-range"><label for="pick-h"><?php echo esc_html( tl_t( 'Висота', 'Height' ) ); ?></label><output for="pick-h"></output><input type="range" id="pick-h" min="100" max="9000" step="100" value="2500" data-unit="<?php echo esc_attr( tl_t( 'м', 'm' ) ); ?>" data-divide="1000"></p>
