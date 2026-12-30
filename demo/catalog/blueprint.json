@@ -1,0 +1,82 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Підйом: каталог складської техніки",
+    "description": "Catalogue without a cart: price update from Excel, request forms, Ukrainian and English",
+    "author": "t1no-vrr",
+    "categories": [
+      "Demo"
+    ]
+  },
+  "landingPage": "/",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "features": {
+    "networking": true
+  },
+  "steps": [
+    {
+      "step": "login",
+      "username": "admin",
+      "password": "password"
+    },
+    {
+      "step": "setSiteLanguage",
+      "language": "uk"
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/t1no-vrr/wordpress-demos/main/dist/two-lang.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/t1no-vrr/wordpress-demos/main/dist/site-leads.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/t1no-vrr/wordpress-demos/main/dist/catalog-prices.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/t1no-vrr/wordpress-demos/main/dist/pidiom.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "unzip",
+      "zipFile": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/t1no-vrr/wordpress-demos/main/dist/demo-catalog.zip"
+      },
+      "extractToPath": "/wordpress/wp-content/demo"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-load.php'; wp_set_current_user( 1 ); require '/wordpress/wp-content/demo/seed.php';"
+    }
+  ]
+}

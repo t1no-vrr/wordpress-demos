@@ -1,0 +1,102 @@
+/*
+Theme Name: Calloway
+Description: Site of a small law office: six pages in English and Spanish, all texts are changed in the usual editor.
+Version: 1.0.0
+Author: Roman Verezumskyi
+Requires PHP: 7.4
+License: GPL-2.0-or-later
+Text Domain: calloway
+*/
+@font-face{font-family:Besley;src:url(fonts/besley-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(fonts/public-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+:root{--pad:#fbee9b;--rule:#a9bde8;--pen:#1d3fa6;--margin:#d8415a;--ink:#16203c;--grey:#59627a;--white:#fff;--left:clamp(20px,9vw,150px);--right:clamp(20px,5vw,80px);--r:clamp(42px,4.4vw,62px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 18px/1.6 "Public Sans",Arial,sans-serif;color:var(--ink);background:var(--white)}
+h1,h2,h3{font-family:Besley,Rockwell,Georgia,serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,4.6vw,64px);letter-spacing:-.02em}
+h2{font-size:clamp(27px,2.9vw,40px);letter-spacing:-.015em}
+h3{font-size:22px}
+p,ul,ol,dl{margin:0}
+a{color:var(--pen);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:3px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;background:var(--white);padding:8px 14px;z-index:9}
+.demo{background:var(--ink);color:var(--white);font-size:15px;padding:7px var(--right) 7px var(--left)}
+
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 36px;padding:24px var(--right) 20px var(--left)}
+.logo{font:700 24px/1.2 Besley,Rockwell,serif;text-decoration:none;color:var(--ink);letter-spacing:-.02em}
+.top nav{margin-right:auto}
+.top ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 26px}
+.top nav a{color:var(--ink);text-decoration:none;padding:4px 0}
+.top nav a:hover,.top nav [aria-current]{box-shadow:inset 0 -3px var(--pen)}
+.lang-switch{display:flex;gap:14px}
+.lang-switch span{font-weight:700}
+
+/* the yellow pad: every line of text sits on a rule */
+.pad{background:linear-gradient(90deg,transparent calc(var(--left) - 24px),var(--margin) 0 calc(var(--left) - 22px),transparent 0 calc(var(--left) - 19px),var(--margin) 0 calc(var(--left) - 17px),transparent 0),repeating-linear-gradient(transparent 0 calc(var(--r) - 1px),var(--rule) 0 var(--r)),var(--pad);padding:var(--r) var(--right) calc(var(--r)*2) var(--left)}
+.pad>*{margin:0}
+.pad h1{font-size:calc(var(--r)*1.02);line-height:var(--r);padding-top:calc(var(--r)*.07);margin-bottom:calc(var(--r)*.93);max-width:19ch;text-wrap:wrap}
+.pad p{line-height:var(--r);font-size:clamp(17px,1.4vw,20px);padding-top:calc(var(--r)*.2);margin-bottom:calc(var(--r)*-.2)}
+.pad ul{list-style:none;padding:calc(var(--r)*1.16) 0 0;margin-bottom:calc(var(--r)*-.16)}
+.pad li{font:500 clamp(18px,1.95vw,27px)/var(--r) Besley,Rockwell,serif}
+.pad li a{text-decoration:none}
+.pad li a:hover{text-decoration:underline;text-decoration-thickness:2px}
+
+.page-body>*{margin-left:var(--left);margin-right:var(--right)}
+.page-body>.pad{margin:0}
+.page-body>h1{padding:clamp(16px,3vw,44px) 0 clamp(24px,3vw,40px);max-width:20ch}
+.page-body>p,.page-body>ul,.page-body>details{max-width:68ch}
+.page-body>*+p,.page-body>*+ul{margin-top:18px}
+.page-body>h2{margin-top:clamp(52px,6vw,92px);margin-bottom:22px;max-width:26ch;scroll-margin-top:20px}
+.page-body>h2+p,.page-body>h2+ul{margin-top:0}
+.page-body>ul{padding-left:22px}
+.page-body>ul li+li{margin-top:8px}
+.page-body .lead{font-size:22px;line-height:1.5}
+.page-body table{border-collapse:collapse;width:100%}
+.page-body figure.wp-block-table{margin-top:0;margin-bottom:0;max-width:980px;overflow-x:auto}
+.page-body td,.page-body th{border:0;border-bottom:1px solid var(--rule);padding:15px 24px 15px 0;text-align:left;vertical-align:top}
+.page-body thead{border-bottom:2px solid var(--margin)}
+.page-body thead th{font-weight:500;color:var(--grey)}
+.page-body td:first-child{font-weight:600}
+.page-body details{border-bottom:1px solid var(--rule);padding:18px 0}
+.page-body summary{font:500 21px/1.35 Besley,Rockwell,serif;cursor:pointer}
+.page-body details p{margin-top:12px}
+.page-body .wp-block-columns{display:grid;grid-template-columns:1fr 1fr;gap:28px 72px;max-width:1080px}
+.page-body .wp-block-column>*+*{margin-top:14px}
+.page-body .contact{grid-template-columns:6fr 5fr}
+
+.sl-form{background:var(--pad);padding:clamp(20px,3vw,40px)}
+.sl-field+.sl-field{margin-top:18px}
+.sl-field label{display:block;font-weight:600;margin-bottom:6px}
+.sl-field input,.sl-field select,.sl-field textarea{width:100%;font:inherit;color:inherit;padding:12px;border:1px solid #6f7ba0;border-radius:0;background:var(--white)}
+.sl-send{margin-top:22px}
+.sl-send button{font:600 18px/1.2 "Public Sans",Arial,sans-serif;background:var(--pen);color:var(--white);border:0;border-radius:0;padding:16px 26px;cursor:pointer}
+.sl-send button:hover{background:var(--ink)}
+.sl-send button:disabled{opacity:.6}
+.sl-message:not(:empty){margin-top:18px;padding:14px 16px;background:var(--white);border:2px solid var(--margin);font-weight:500}
+.sl-message.is-ok{border-color:var(--pen)}
+.is-sent .sl-field,.is-sent .sl-send{display:none}
+
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:28px 72px;margin-top:clamp(64px,8vw,120px);padding:40px var(--right) 48px var(--left);border-top:2px solid var(--margin)}
+.bottom .logo+p{margin-top:10px}
+.messengers{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:10px}
+.small{grid-column:1/-1;font-size:15px;color:var(--grey);max-width:80ch}
+
+@media (max-width:760px){
+	:root{--left:38px;--r:36px}
+	.pad{background:linear-gradient(90deg,transparent 20px,var(--margin) 0 22px,transparent 0 25px,var(--margin) 0 27px,transparent 0),repeating-linear-gradient(transparent 0 calc(var(--r) - 1px),var(--rule) 0 var(--r)),var(--pad)}
+	.pad h1{font-size:32px}
+	.pad p{font-size:16px;padding-top:7px;margin-bottom:-7px}
+	.pad ul{padding-top:calc(var(--r) + 6px);margin-bottom:-6px}
+	.pad li{font-size:18px;padding-left:18px;text-indent:-18px}
+	.page-body .wp-block-columns,.page-body .contact,.bottom{grid-template-columns:minmax(0,1fr)}
+	.page-body>*,.top,.demo,.bottom{margin-left:0;margin-right:0;padding-left:20px;padding-right:20px}
+	.page-body>.pad{padding-left:var(--left);padding-right:16px}
+	.page-body>ul{padding-left:42px}
+	.sl-form{margin-inline:-20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
