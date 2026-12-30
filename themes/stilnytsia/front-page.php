@@ -13,7 +13,7 @@ $first = array_shift( $list );
 	</div>
 	<?php if ( $first ) : ?>
 	<figure>
-		<a href="<?php echo esc_url( get_permalink( $first ) ); ?>"><?php echo get_the_post_thumbnail( $first, 'full', array( 'sizes' => '100vw', 'fetchpriority' => 'high', 'loading' => 'eager' ) ); ?></a>
+		<a href="<?php echo esc_url( get_permalink( $first ) ); ?>"><?php echo get_the_post_thumbnail( $first, 'full', array( 'alt' => get_the_title( $first ), 'sizes' => '100vw', 'fetchpriority' => 'high', 'loading' => 'eager' ) ); ?></a>
 		<figcaption><?php st_facts_list( $first->ID ); ?></figcaption>
 	</figure>
 	<?php endif; ?>

@@ -73,7 +73,7 @@ with sync_playwright() as pw:
                 p = page(w, 800); 
                 for u in urls:
                     p.goto(base + lang + u)
-                    r = p.evaluate("""()=>({over:document.documentElement.scrollWidth-innerWidth,h1:document.querySelectorAll('h1').length,lab:[...document.querySelectorAll('input:not([type=hidden]),select,textarea')].filter(e=>!e.labels||!e.labels.length).length,ids:[...document.querySelectorAll('[id]')].map(e=>e.id).filter((x,i,a)=>a.indexOf(x)!==i),alt:[...document.images].filter(i=>!i.hasAttribute('alt')).length,lang:document.documentElement.lang,cyr:/[а-яіїє]/i.test((document.querySelector('main').innerText+document.title).replace(/Українська/g,''))})""")
+                    r = p.evaluate("""()=>({over:document.documentElement.scrollWidth-innerWidth,h1:document.querySelectorAll('h1').length,lab:[...document.querySelectorAll('input:not([type=hidden]),select,textarea')].filter(e=>!e.labels||!e.labels.length).length,ids:[...document.querySelectorAll('[id]')].map(e=>e.id).filter((x,i,a)=>a.indexOf(x)!==i),alt:[...document.images].filter(i=>!i.hasAttribute('alt')).length,lang:document.documentElement.lang,cyr:/[а-яіїє]/i.test((document.querySelector('main').innerText+document.title+[...document.images].map(i=>i.alt).join(' ')).replace(/Українська/g,''))})""")
                     if r['over'] > 0 or r['h1'] != 1 or r['lab'] or r['ids'] or r['alt'] or (lang and r['cyr']): ok(f'{base}{lang}{u} {w}', False, r)
                 p.context.close()
     ok('no script errors', not errs, errs)

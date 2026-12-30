@@ -8,7 +8,7 @@ while ( have_posts() ) :
 	?>
 <article class="wrap one">
 	<p class="path"><a href="<?php echo esc_url( get_post_type_archive_link( 'machine' ) ); ?>"><?php echo esc_html( tl_t( 'Техніка', 'Machines' ) ); ?></a><?php if ( $terms ) : ?> / <a href="<?php echo esc_url( get_term_link( $terms[0] ) ); ?>"><?php echo esc_html( $terms[0]->name ); ?></a><?php endif; ?></p>
-	<div class="one-photo"><?php the_post_thumbnail( 'full', array( 'fetchpriority' => 'high' ) ); ?></div>
+	<div class="one-photo"><?php the_post_thumbnail( 'full', array( 'alt' => get_the_title(), 'fetchpriority' => 'high' ) ); ?></div>
 	<div class="one-buy">
 		<h1><?php the_title(); ?></h1>
 		<p class="sku"><?php echo esc_html( tl_t( 'Артикул ', 'SKU ' ) . cp_get( $id, 'sku' ) ); ?>. <span class="stock<?php echo '1' === cp_get( $id, 'stock' ) ? ' is-in' : ''; ?>"><?php echo esc_html( pd_stock( $id ) ); ?></span></p>

@@ -86,6 +86,10 @@ a:hover{text-decoration-thickness:3px}
 .messengers{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:10px}
 .small{grid-column:1/-1;font-size:15px;color:var(--grey);max-width:80ch}
 
+@media (max-width:1100px){
+	.top{column-gap:24px}
+	.top ul{column-gap:18px}
+}
 @media (max-width:760px){
 	:root{--left:38px;--r:36px}
 	.pad{background:linear-gradient(90deg,transparent 20px,var(--margin) 0 22px,transparent 0 25px,var(--margin) 0 27px,transparent 0),repeating-linear-gradient(transparent 0 calc(var(--r) - 1px),var(--rule) 0 var(--r)),var(--pad)}

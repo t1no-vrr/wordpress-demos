@@ -71,7 +71,7 @@ function st_gallery( $list ) {
 		printf(
 			'<li><a href="%s">%s<h3>%s</h3></a><p>%s</p></li>',
 			esc_url( get_permalink( $p ) ),
-			get_the_post_thumbnail( $p, 'large', array( 'sizes' => '(min-width:800px) 60vw, 100vw' ) ),
+			get_the_post_thumbnail( $p, 'large', array( 'alt' => '', 'sizes' => '(min-width:800px) 60vw, 100vw' ) ),
 			esc_html( get_the_title( $p ) ),
 			esc_html( implode( '. ', array_filter( array( kw_get( $p->ID, 'city' ), kw_get( $p->ID, 'fronts' ) ) ) ) )
 		);

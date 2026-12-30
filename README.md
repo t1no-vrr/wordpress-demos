@@ -45,4 +45,4 @@ tools/build.py && tools/export.py   # packages for Playground and the quick copy
 
 ## Licences
 
-Code: GPL-2.0-or-later. Pictures of machines and kitchens are own 3D renders. Fonts: SIL Open Font License, see `themes/*/fonts`.
+Code: GPL-2.0-or-later. Pictures of machines and kitchens are own 3D renders, made in Blender by the scripts in `art/`. Fonts: SIL Open Font License, see `themes/*/fonts`.
